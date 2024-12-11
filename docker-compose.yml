@@ -1,0 +1,18 @@
+
+services:
+  tabou:
+    container_name: tabou
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+      target: build-stage
+    ports:
+      - '3006:80'
+    volumes:
+      - node_modules:/app/node_modules
+      - ./app:/app
+    # The following command is used to start the local development server.
+    command: npm run dev -- --host 0.0.0.0 --port 80
+
+volumes:
+  node_modules:
