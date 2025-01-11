@@ -1,4 +1,4 @@
-<!-- <script setup lang="ts">
+<script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
 import HelloWorld from './components/HelloWorld.vue'
 
@@ -83,12 +83,4 @@ nav a:first-of-type {
     margin-top: 1rem;
   }
 }
-</style> -->
-
-<script setup lang="ts"></script>
-
-<template>
-    <router-view />
-</template>
-
-<style scoped></style>
+</style>
