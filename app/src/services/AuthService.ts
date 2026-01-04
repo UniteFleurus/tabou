@@ -95,12 +95,7 @@ class AuthService {
       formData.append('username', credentials.username)
       formData.append('password', credentials.password)
 
-      const response = await axios.post<TokenResponse>(TOKEN_ENDPOINT, formData, {
-        headers: {
-          //'Access-Control-Allow-Origin': '*',
-          //'Access-Control-Allow-Methods': 'GET, PUT, POST, DELETE, OPTIONS'
-        }
-      })
+      const response = await axios.post<TokenResponse>(TOKEN_ENDPOINT, formData)
 
       const { access_token, refresh_token, expires_in } = response.data
       const expiresAt = Date.now() + expires_in * 1000

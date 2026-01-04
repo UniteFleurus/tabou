@@ -1,6 +1,6 @@
 <template>
-  <div class="overview">
-    <h1>Dashboard Overview</h1>
+  <div class="card">
+    <p>Website Pages</p>
   </div>
 </template>
 

@@ -60,13 +60,15 @@
 
 <script setup lang="ts">
 import { ref, reactive } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRouter, useRoute } from 'vue-router';
 import InputText from 'primevue/inputtext';
 import Password from 'primevue/password';
 import Checkbox from 'primevue/checkbox';
 import { authService } from '@/services/AuthService';
 import type { LoginCredentials } from '@/types/auth';
 
+
+const route = useRoute()
 const router = useRouter();
 const loading = ref(false);
 const error = ref<string | null>(null);
@@ -108,7 +110,8 @@ async function handleSubmit() {
 
   try {
     await authService.login(form);
-    router.push('/');
+    let redirect = route.query.redirect || '/';
+    router.push(redirect);
   } catch (err: any) {
     error.value = err.message || 'Login failed. Please try again.';
   } finally {
